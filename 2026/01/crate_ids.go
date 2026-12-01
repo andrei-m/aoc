@@ -13,14 +13,6 @@ import (
 
 func main() {
 	ids := mustParseInput(os.Stdin)
-	top3 := getTop3(ids)
-	if len(top3) != 3 {
-		log.Fatalf("expected exactly 3 elements, got %d", len(top3))
-	}
-	fmt.Printf("%d\n", top3[0]*top3[1]*top3[2])
-}
-
-func getTop3(ids []int) []int {
 	counts := map[int]int{}
 	for i := range ids {
 		id := ids[i]
@@ -28,11 +20,13 @@ func getTop3(ids []int) []int {
 	}
 
 	uniqueIDs := slices.Collect(maps.Keys(counts))
-	slices.SortFunc(uniqueIDs, func(a, b int) int {
-		return counts[b] - counts[a]
-	})
+	slices.SortFunc(uniqueIDs, func(a, b int) int { return counts[b] - counts[a] })
 
-	return uniqueIDs[0:3]
+	top3 := uniqueIDs[0:3]
+	fmt.Printf("part 1: %d\n", top3[0]*top3[1]*top3[2])
+
+	bottom3 := uniqueIDs[len(uniqueIDs)-3:]
+	fmt.Printf("part 2: %d\n", bottom3[0]*bottom3[1]*bottom3[2])
 }
 
 func mustParseInput(r io.Reader) []int {
